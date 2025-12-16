@@ -29,9 +29,11 @@ Ze względu na ograniczenia sprzętowe, zastosowano architekturę, w której kon
 * Aby uruchomić BASIC (w późniejszym modelu 5100), emulowano architekturę **System/3**.
 Oznacza to, że SCAMP był w istocie mikrokodowanym emulatorem mainframe'a, zamkniętym w przenośnej obudowie.
 
-5. Od SCAMP do IBM 5100Projekt SCAMP zakończył się sukcesem jako prototyp ("SCAMP I"), co doprowadziło do "uzbrojenia" projektu w formę komercyjną – **IBM 5100**, wydanego w 1975 roku.
+5. Od SCAMP do IBM 5100 
+Projekt SCAMP zakończył się sukcesem jako prototyp ("SCAMP I"), co doprowadziło do "uzbrojenia" projektu w formę komercyjną – **IBM 5100**, wydanego w 1975 roku.
 
-* **Waga i Forma:** Mimo nazwy „przenośny”, urządzenie ważyło około 23-25 kg. Dokumenty inżynieryjne zwracają uwagę na solidność konstrukcji i konieczność stosowania precyzyjnej terminacji szyn (drabinki rezystorowe), aby uniknąć odbić sygnałów wewnątrz ciasno upakowanej obudowy.
+* **Waga i Forma:** 
+Mimo nazwy „przenośny”, urządzenie ważyło około 23-25 kg. Dokumenty inżynieryjne zwracają uwagę na solidność konstrukcji i konieczność stosowania precyzyjnej terminacji szyn (drabinki rezystorowe), aby uniknąć odbić sygnałów wewnątrz ciasno upakowanej obudowy.
 * **Koszty:** Notatki inżynierskie zawierają zestawienia kosztów komponentów z lat 70., pokazując, jak drogim przedsięwzięciem była budowa takiej maszyny (ceny pamięci RAM były wówczas astronomiczne).
 
 Podsumowanie Projekt SCAMP był technologicznym majstersztykiem swoich czasów. Inżynierowie IBM, tacy jak Paul Friedl (pomysłodawca) i Joe George (inżynier), musieli rozwiązać sprzeczne wymagania: przenieść moc obliczeniową mainframe'a do urządzenia przenośnego, zachowując akceptowalną cenę. Osiągnięto to dzięki nietypowym trikom inżynieryjnym (wspólne zegary, emulacja w mikrokodzie, pamięć zamiast rejestrów), które zostały szczegółowo opisane w analizowanych dokumentach.
