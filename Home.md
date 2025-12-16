@@ -4,7 +4,7 @@ Welcome to the ibm SCAMP/5100/5110 wiki!
 
 Temat / Zagadnienie | Opis (Oryginalny system IBM 5100/SCAMP)
 -- | --
-Historia Projektu SCAMP | Informacje o prototypie "Special Computer APL Machine Portable" (SCAMP I), jego koncepcji jako komputera osobistego w walizce, wadze (~23 kg) i ewolucji w produkt IBM 5100.
+[Historia Projektu SCAMP](https://github.com/retrotruestory/ibm/wiki/SCAMP) | Informacje o prototypie "Special Computer APL Machine Portable" (SCAMP I), jego koncepcji jako komputera osobistego w walizce, wadze (~23 kg) i ewolucji w produkt IBM 5100.
 Architektura PALM | Szczegóły procesora "Put All Logic in Microcode". Unikalna konstrukcja sterowana mikrokodem, pełniąca rolę uniwersalnego kontrolera, a nie typowego CPU.
 Topologia "Memory-to-Memory" | Kluczowa cecha architektury: procesor nie posiadał własnych rejestrów wewnętrznych. Wszystkie operacje odbywały się bezpośrednio na pierwszych 256 bajtach pamięci RAM.
 Organizacja Rejestrów (R0-R15) | Mapowanie rejestrów procesora na adresy pamięci fizycznej (0x0000-0x00FF). Adresy te zmieniały się w zależności od aktywnego poziomu przerwania.
@@ -24,6 +24,6 @@ Matematyka i Arytmetyka | Sposób realizacji operacji zmiennoprzecinkowych i mac
 Plany Rozwoju (SCAMP II/III) | Wzmianki o planowanych, ale niezrealizowanych w tej formie następcach, które miały wykorzystywać nowszy procesor GEM i dyski twarde.
 Koszty Historyczne | Dane z lat 70. dotyczące kosztów produkcji poszczególnych modułów (np. klawiatury, pamięci) oraz szacowane ceny rynkowe urządzenia.
 Zmienne Współdzielone (Shared Variables) | Mechanizm komunikacji między interpreterem APL a sprzętem, zastępujący tradycyjne instrukcje I/O w języku wysokiego poziomu.
-Magistrala Systemowa | [Opis oryginalnej 18-bitowej szyny danych (16 bitów danych + 2 bity parzystości) oraz sygnałów sterujących.](https://github.com/retrotruestory/ibm/wiki/Data-BUS)
+[Magistrala Systemowa](https://github.com/retrotruestory/ibm/wiki/Data-BUS) | Opis oryginalnej 18-bitowej szyny danych (16 bitów danych + 2 bity parzystości) oraz sygnałów sterujących.
 Parts | [Identification of parts based on numbers](https://github.com/retrotruestory/ibm/wiki/Identification-of-parts-based-on-numbers), Identification of parts based on historical records.
 
