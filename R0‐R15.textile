@@ -1,0 +1,47 @@
+Oto szczegółowe, techniczne podsumowanie tematu **Organizacja Rejestrów (R0-R15)** w architekturze IBM PALM (5100/5110/SCAMP), przygotowane na podstawie dostarczonych dokumentów.
+
+---
+
+Organizacja Rejestrów (R0-R15) w IBM PALM W klasycznej architekturze komputerowej rejestry (takie jak AX, SP, PC) to najszybsze elementy pamięci znajdujące się głęboko w strukturze procesora. W architekturze PALM inżynierowie IBM zastosowali podejście radykalnie inne, przenosząc rejestry do zewnętrznej pamięci RAM. Poniżej znajduje się szczegółowy opis tej organizacji.
+
+1. Rejestry jako Wirtualny KonceptZgodnie z dokumentacją techniczną, procesor PALM **nie posiada fizycznych rejestrów R0-R15**.
+
+* To, co programista (lub mikrokod) widzi jako "Rejestr 1", jest w rzeczywistości parą bajtów w głównej pamięci operacyjnej (Read/Write Storage).
+* Procesor posiada jedynie wewnętrzny mechanizm (AGU - Address Generation Unit), który potrafi przetłumaczyć rozkaz "użyj rejestru R5" na konkretny adres fizyczny na magistrali pamięci.
+
+2. Mapowanie Pamięci (Memory Map) Rejestry są zmapowane na samym początku przestrzeni adresowej pamięci. Każdy rejestr jest 16-bitowy (składa się z 2 bajtów: High Byte i Low Byte).
+Ponieważ jest 16 rejestrów (R0 do R15), zajmują one łącznie 32 bajty pamięci (16 \times 2 = 32).
+
+3. Bankowanie i Poziomy PrzerwańSystem obsługuje 4 poziomy przerwań sprzętowych. Aby umożliwić błyskawiczną obsługę przerwań bez konieczności zapisywania stanu procesora na stosie, każdy poziom przerwania otrzymuje **własny, niezależny zestaw rejestrów** w pamięci.
+
+Adres fizyczny rejestru w pamięci RAM jest obliczany według wzoru:
+
+
+Tabela adresów fizycznych dla poszczególnych poziomów:
+
+| Poziom Przerwania | Zastosowanie (Typowe) | Zakres Adresów w RAM | Rejestry |
+| --- | --- | --- | --- |
+| **Level 0** | Główny program / APL / BASIC | `0x0000` – `0x001F` | R0 – R15 |
+| **Level 1** | Klawiatura / I/O | `0x0020` – `0x003F` | R0' – R15' |
+| **Level 2** | Taśma / Drukarka | `0x0040` – `0x005F` | R0'' – R15'' |
+| **Level 3** | Komunikacja / Serial I/O | `0x0060` – `0x007F` | R0''' – R15''' |
+
+Dzięki temu, gdy następuje przerwanie (np. z poziomu 0 na 1), procesor po prostu zaczyna korzystać z innego obszaru pamięci jako swoich rejestrów. Dane z poziomu 0 pozostają nienaruszone pod adresami `0x0000-0x001F`.
+
+4. Kluczowe Funkcje Rejestrów Mimo że wszystkie rejestry są ogólnego przeznaczenia, architektura i konwencja oprogramowania (ROS) narzucają im specyficzne role:
+
+* **R0 (Program Counter):** W architekturze PALM rejestr R0 pełni funkcję Licznika Rozkazów (PC). Procesor pobiera instrukcje spod adresu wskazywanego przez wartość zapisaną w R0.
+* *Ciekawostka:* Aby wykonać kolejną instrukcję, procesor musi najpierw odczytać R0 z pamięci, zwiększyć go (w ALU), zapisać z powrotem do pamięci (do R0), a dopiero potem użyć tej wartości do pobrania instrukcji.
+
+
+* **R13 (Stack Pointer - Emulowany):** W niektórych emulatorach (np. S/3) R13 bywa używany jako wskaźnik stosu.
+* **R14/R15 (Link Registers):** Często używane do przechowywania adresu powrotu przy wywoływaniu podprogramów.
+
+5. Format Danych w RejestrachKażdy rejestr przechowuje 16-bitowe słowo danych.
+
+* **High Byte (Starszy Bajt):** Pod parzystym adresem (np. `0x0000` dla R0).
+* **Low Byte (Młodszy Bajt):** Pod nieparzystym adresem (np. `0x0001` dla R0).
+
+Procesor PALM (a właściwie jego AGU) generuje sygnały sterujące zapisem osobno dla górnego i dolnego bajtu, co jest krytyczne dla operacji 8-bitowych na 16-bitowych rejestrach.
+
+PodsumowanieOrganizacja rejestrów w IBM PALM to majstersztyk optymalizacji kosztowej z lat 70. Zamiast drogich bramek logicznych wewnątrz CPU, użyto taniej (względnie) pamięci RAM. Stworzono system "pływających okien" rejestrowych, który pozwalał na sprzętową wielozadaniowość (4 poziomy) przy minimalnym nakładzie krzemu, kosztem jednak dużego obciążenia magistrali pamięci (każdy dostęp do rejestru to cykl pamięci).
