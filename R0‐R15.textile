@@ -44,4 +44,4 @@ Dzięki temu, gdy następuje przerwanie (np. z poziomu 0 na 1), procesor po pros
 
 Procesor PALM (a właściwie jego AGU) generuje sygnały sterujące zapisem osobno dla górnego i dolnego bajtu, co jest krytyczne dla operacji 8-bitowych na 16-bitowych rejestrach.
 
-PodsumowanieOrganizacja rejestrów w IBM PALM to majstersztyk optymalizacji kosztowej z lat 70. Zamiast drogich bramek logicznych wewnątrz CPU, użyto taniej (względnie) pamięci RAM. Stworzono system "pływających okien" rejestrowych, który pozwalał na sprzętową wielozadaniowość (4 poziomy) przy minimalnym nakładzie krzemu, kosztem jednak dużego obciążenia magistrali pamięci (każdy dostęp do rejestru to cykl pamięci).
+Podsumowanie Organizacja rejestrów w IBM PALM to majstersztyk optymalizacji kosztowej z lat 70. Zamiast drogich bramek logicznych wewnątrz CPU, użyto taniej (względnie) pamięci RAM. Stworzono system "pływających okien" rejestrowych, który pozwalał na sprzętową wielozadaniowość (4 poziomy) przy minimalnym nakładzie krzemu, kosztem jednak dużego obciążenia magistrali pamięci (każdy dostęp do rejestru to cykl pamięci).
