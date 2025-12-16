@@ -6,7 +6,7 @@ Temat / Zagadnienie | Opis (Oryginalny system IBM 5100/SCAMP)
 -- | --
 [Historia Projektu SCAMP](https://github.com/retrotruestory/ibm/wiki/SCAMP) | Informacje o prototypie "Special Computer APL Machine Portable" (SCAMP I), jego koncepcji jako komputera osobistego w walizce, wadze (~23 kg) i ewolucji w produkt IBM 5100.
 [Architektura PALM](https://github.com/retrotruestory/ibm/wiki/PALM) | Szczegóły procesora "Put All Logic in Microcode". Unikalna konstrukcja sterowana mikrokodem, pełniąca rolę uniwersalnego kontrolera, a nie typowego CPU.
-Topologia "Memory-to-Memory" | Kluczowa cecha architektury: procesor nie posiadał własnych rejestrów wewnętrznych. Wszystkie operacje odbywały się bezpośrednio na pierwszych 256 bajtach pamięci RAM.
+[Topologia "Memory-to-Memory"](https://github.com/retrotruestory/ibm/wiki/Memory%E2%80%90to%E2%80%90Memory) | Kluczowa cecha architektury: procesor nie posiadał własnych rejestrów wewnętrznych. Wszystkie operacje odbywały się bezpośrednio na pierwszych 256 bajtach pamięci RAM.
 Organizacja Rejestrów (R0-R15) | Mapowanie rejestrów procesora na adresy pamięci fizycznej (0x0000-0x00FF). Adresy te zmieniały się w zależności od aktywnego poziomu przerwania.
 Poziomy Przerwań (Interrupt Levels) | System obsługiwał 4 sprzętowe poziomy przerwań (0-3). Każdy poziom miał własny "bank" rejestrów w pamięci RAM, co pozwalało na szybkie przełączanie kontekstu bez stosu.
 Logika Skoków Warunkowych | Specyficzna implementacja instrukcji skoku: modyfikatory instrukcji od 0x8 do 0xF powodowały skok, gdy warunek był fałszywy (tzw. "Jump on False").
