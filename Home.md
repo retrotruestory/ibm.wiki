@@ -25,4 +25,5 @@ Plany Rozwoju (SCAMP II/III) | Wzmianki o planowanych, ale niezrealizowanych w t
 Koszty Historyczne | Dane z lat 70. dotyczące kosztów produkcji poszczególnych modułów (np. klawiatury, pamięci) oraz szacowane ceny rynkowe urządzenia.
 Zmienne Współdzielone (Shared Variables) | Mechanizm komunikacji między interpreterem APL a sprzętem, zastępujący tradycyjne instrukcje I/O w języku wysokiego poziomu.
 Magistrala Systemowa | Opis oryginalnej 18-bitowej szyny danych (16 bitów danych + 2 bity parzystości) oraz sygnałów sterujących.
+Parts | Identification of parts based on numbers, Identification of parts based on historical records.
 
